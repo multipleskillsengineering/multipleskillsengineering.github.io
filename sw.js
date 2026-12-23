@@ -1,5 +1,5 @@
 /* Keeps the app on the phone so it opens without internet. With internet, the newest version is used. */
-const BOX="mse-2",FILES=["./","manifest.json","icon-192.png","icon-512.png","about.html","face.tflite"];
+const BOX="mse-3",FILES=["./","manifest.json","icon-192.png","icon-512.png","about.html","face.tflite"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(BOX).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("mse-")&&x!==BOX).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* papers that end soon: the list is on this phone only. It is told again when something new is near, or after a week */

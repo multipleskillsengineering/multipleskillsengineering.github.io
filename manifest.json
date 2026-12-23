@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Multiple Skills Engineering",
  "short_name": "MSE",
- "start_url": "./",
+ "start_url": "./?go=home",
  "scope": "./",
  "display": "standalone",
  "share_target": {
